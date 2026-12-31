@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pth
+*.pt
+*.safetensors
+*.bin
+*.zip
+*.tar.gz
+*.tgz
+data/
+weights/
+.venv/
+.env
+check/
+*.log
+
