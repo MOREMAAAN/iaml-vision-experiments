@@ -85,10 +85,10 @@ def seg_metrics(z,y):
     a,b=boundary(p),boundary(gt)
     pr=n(a&near(b))/n(a).clamp_min(1);rec=n(b&near(a))/n(b).clamp_min(1)
     return dict(mIoU=((iou(p,gt)+iou(~p,~gt))/2).mean().item(),Dice=((2*n(p & gt)+smooth)/(n(p)+n(gt)+smooth)).mean().item(),BF1=(2*pr*rec/(pr+rec+smooth)).mean().item())
-def train(name,m,tr,va,seg,flip_aug=False):
-    seed();m=m.to(DEV);x,y=tr;v,t=va
+def train(name,m,tr,va,seg,flip_aug=False,epochs=None,train_seed=SEED,dest=W):
+    seed(train_seed);m=m.to(DEV);x,y=tr;v,t=va
     opt=torch.optim.AdamW(m.parameters(),lr=.001,weight_decay=.01)
-    epochs=1 if SMOKE else (22 if seg else 35)
+    epochs=1 if SMOKE else (epochs or (22 if seg else 35))
     sched=torch.optim.lr_scheduler.CosineAnnealingLR(opt,epochs);hist=[]
     for ep in range(epochs):
         m.train();total=0
@@ -112,7 +112,7 @@ def train(name,m,tr,va,seg,flip_aug=False):
             if seg:out=seg_metrics(pred>0,t);viz=pred>0
             else:out,viz=pose_metrics(pred,t)
         hist.append(dict(loss=total/len(x),**out));print(name,ep+1,hist[-1])
-    torch.save(m.state_dict(),W/(name+'.pt'))
+    torch.save(m.state_dict(),dest/(name+'.pt'))
     sample=scale(v[:1]).contiguous()
     out.update(measure(m,lambda:m(sample)))
     if name=='HeatFlip' and DEV=='cuda':

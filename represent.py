@@ -47,10 +47,10 @@ def augment(x):
     x=F.grid_sample(x,grid,align_corners=True)
     mean=x.mean(1,keepdim=True)
     return ((x-mean)*torch.where(r()<.2,0.,.3+1.4*r())+mean+.4*r()-.2).clamp(0,1)
-def fit(name,method,x,y=None,tau=.2):
-    seed();enc=encoder().to(DEV);h=head(method).to(DEV)
+def fit(name,method,x,y=None,tau=.2,epochs=None,train_seed=SEED,dest=W,checkpoint=None):
+    seed(train_seed);enc=encoder().to(DEV);h=head(method).to(DEV)
     opt=torch.optim.AdamW([*enc.parameters(),*h.parameters()],lr=.002)
-    epochs=1 if SMOKE else (35 if method=='Sup' else 20)
+    epochs=1 if SMOKE else (epochs or (35 if method=='Sup' else 20))
     sch=torch.optim.lr_scheduler.CosineAnnealingLR(opt,epochs)
     hist=[]
     for ep in range(epochs):
@@ -70,7 +70,8 @@ def fit(name,method,x,y=None,tau=.2):
             opt.zero_grad(set_to_none=True);loss.backward();opt.step()
             total+=loss.item()*len(j)
         sch.step();hist.append(dict(loss=total/len(x)));print(name,ep+1,hist[-1])
-    torch.save({'encoder':enc.state_dict(),'head':h.state_dict()},W/(name+'.pt'))
+        if checkpoint is not None:checkpoint(ep+1,enc,h)
+    torch.save({'encoder':enc.state_dict(),'head':h.state_dict()},dest/(name+'.pt'))
     return enc.eval(),h.eval(),hist
 @torch.no_grad()
 def features(enc,x,h=None):

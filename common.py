@@ -20,8 +20,8 @@ if SMOKE and OUT.name!='check': OUT=OUT/'check'
 OUT.mkdir(exist_ok=True,parents=True)
 W=D/('check_weights' if SMOKE else 'weights')
 W.mkdir(exist_ok=True)
-def seed():
-    random.seed(SEED);np.random.seed(SEED);torch.manual_seed(SEED)
+def seed(value=SEED):
+    random.seed(value);np.random.seed(value);torch.manual_seed(value)
     torch.backends.cudnn.benchmark=False
     torch.backends.cuda.matmul.allow_tf32=False
     torch.backends.cudnn.allow_tf32=False
