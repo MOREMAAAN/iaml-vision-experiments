@@ -1,0 +1,936 @@
+{
+  "robustness": [
+    {
+      "n": 3925,
+      "lost": {
+        "R18": 77,
+        "DeiT": 25
+      },
+      "difference": 52,
+      "ci": [
+        0.006878980891719746,
+        0.019617834394904457
+      ]
+    },
+    {
+      "n": 3925,
+      "lost": {
+        "R18": 548,
+        "DeiT": 244
+      },
+      "difference": 304,
+      "ci": [
+        0.06573248407643312,
+        0.08942675159235669
+      ]
+    },
+    {
+      "n": 3925,
+      "lost": {
+        "R18": 628,
+        "DeiT": 233
+      },
+      "difference": 395,
+      "ci": [
+        0.08764331210191083,
+        0.11363057324840764
+      ]
+    }
+  ],
+  "scene_check": {
+    "139_FRCNN": {
+      "counts": {
+        "tp": 5,
+        "localization": 1,
+        "miss": 15,
+        "gt": 20
+      },
+      "miss": [
+        "potted plant",
+        "tv",
+        "chair",
+        "chair",
+        "person",
+        "microwave",
+        "refrigerator",
+        "book",
+        "book",
+        "clock",
+        "vase",
+        "chair",
+        "vase",
+        "vase",
+        "dining table"
+      ],
+      "examples": [
+        [
+          "localization",
+          "dining table",
+          0.563,
+          "vase",
+          0.136
+        ]
+      ]
+    },
+    "776_FRCNN": {
+      "counts": {
+        "tp": 2,
+        "miss": 2,
+        "gt": 4
+      },
+      "miss": [
+        "teddy bear",
+        "bed"
+      ],
+      "examples": []
+    },
+    "441247_FRCNN": {
+      "counts": {
+        "tp": 8,
+        "duplicate": 2,
+        "localization": 1,
+        "class": 1,
+        "miss": 16,
+        "gt": 24
+      },
+      "miss": [
+        "person",
+        "dining table",
+        "refrigerator",
+        "clock",
+        "microwave",
+        "orange",
+        "orange",
+        "vase",
+        "vase",
+        "vase",
+        "handbag",
+        "dining table",
+        "oven",
+        "oven",
+        "bottle",
+        "banana"
+      ],
+      "examples": [
+        [
+          "duplicate",
+          "chair",
+          0.764,
+          "chair",
+          0.507
+        ],
+        [
+          "localization",
+          "chair",
+          0.447,
+          "person",
+          0.374
+        ],
+        [
+          "class",
+          "handbag",
+          0.345,
+          "backpack",
+          0.519
+        ],
+        [
+          "duplicate",
+          "chair",
+          0.325,
+          "chair",
+          0.592
+        ]
+      ]
+    },
+    "139_SSD": {
+      "counts": {
+        "tp": 4,
+        "localization": 2,
+        "miss": 16,
+        "gt": 20
+      },
+      "miss": [
+        "potted plant",
+        "tv",
+        "chair",
+        "chair",
+        "person",
+        "person",
+        "microwave",
+        "refrigerator",
+        "book",
+        "book",
+        "clock",
+        "vase",
+        "vase",
+        "chair",
+        "vase",
+        "vase"
+      ],
+      "examples": [
+        [
+          "localization",
+          "refrigerator",
+          0.385,
+          "person",
+          0.342
+        ],
+        [
+          "localization",
+          "refrigerator",
+          0.317,
+          "refrigerator",
+          0.218
+        ]
+      ]
+    },
+    "776_SSD": {
+      "counts": {
+        "tp": 2,
+        "localization": 1,
+        "miss": 2,
+        "gt": 4
+      },
+      "miss": [
+        "teddy bear",
+        "bed"
+      ],
+      "examples": [
+        [
+          "localization",
+          "teddy bear",
+          0.755,
+          "teddy bear",
+          0.317
+        ]
+      ]
+    },
+    "441247_SSD": {
+      "counts": {
+        "tp": 5,
+        "localization": 3,
+        "miss": 19,
+        "gt": 24
+      },
+      "miss": [
+        "chair",
+        "person",
+        "person",
+        "dining table",
+        "refrigerator",
+        "clock",
+        "microwave",
+        "orange",
+        "orange",
+        "vase",
+        "vase",
+        "vase",
+        "backpack",
+        "handbag",
+        "dining table",
+        "oven",
+        "oven",
+        "bottle",
+        "banana"
+      ],
+      "examples": [
+        [
+          "localization",
+          "person",
+          0.402,
+          "person",
+          0.387
+        ],
+        [
+          "localization",
+          "refrigerator",
+          0.319,
+          "refrigerator",
+          0.204
+        ],
+        [
+          "localization",
+          "chair",
+          0.305,
+          "chair",
+          0.417
+        ]
+      ]
+    },
+    "139_DETR": {
+      "counts": {
+        "tp": 14,
+        "localization": 13,
+        "background": 3,
+        "class": 1,
+        "duplicate": 1,
+        "miss": 6,
+        "gt": 20
+      },
+      "miss": [
+        "potted plant",
+        "chair",
+        "book",
+        "book",
+        "vase",
+        "chair"
+      ],
+      "examples": [
+        [
+          "localization",
+          "potted plant",
+          0.99,
+          "potted plant",
+          0.39
+        ],
+        [
+          "background",
+          "vase",
+          0.99,
+          "vase",
+          0.083
+        ],
+        [
+          "localization",
+          "refrigerator",
+          0.988,
+          "refrigerator",
+          0.21
+        ],
+        [
+          "class",
+          "bottle",
+          0.985,
+          "vase",
+          0.814
+        ],
+        [
+          "background",
+          "vase",
+          0.979,
+          "potted plant",
+          0.0
+        ],
+        [
+          "localization",
+          "potted plant",
+          0.923,
+          "vase",
+          0.163
+        ],
+        [
+          "localization",
+          "dining table",
+          0.919,
+          "chair",
+          0.13
+        ],
+        [
+          "localization",
+          "vase",
+          0.838,
+          "vase",
+          0.47
+        ],
+        [
+          "localization",
+          "chair",
+          0.783,
+          "chair",
+          0.355
+        ],
+        [
+          "localization",
+          "vase",
+          0.725,
+          "vase",
+          0.183
+        ],
+        [
+          "localization",
+          "dining table",
+          0.724,
+          "vase",
+          0.125
+        ],
+        [
+          "localization",
+          "refrigerator",
+          0.699,
+          "refrigerator",
+          0.264
+        ],
+        [
+          "localization",
+          "vase",
+          0.631,
+          "vase",
+          0.222
+        ],
+        [
+          "localization",
+          "potted plant",
+          0.506,
+          "vase",
+          0.265
+        ],
+        [
+          "background",
+          "refrigerator",
+          0.443,
+          "person",
+          0.028
+        ],
+        [
+          "localization",
+          "chair",
+          0.434,
+          "chair",
+          0.454
+        ],
+        [
+          "duplicate",
+          "chair",
+          0.409,
+          "chair",
+          0.507
+        ],
+        [
+          "localization",
+          "vase",
+          0.334,
+          "vase",
+          0.31
+        ]
+      ]
+    },
+    "776_DETR": {
+      "counts": {
+        "tp": 3,
+        "localization": 2,
+        "duplicate": 4,
+        "miss": 1,
+        "gt": 4
+      },
+      "miss": [
+        "bed"
+      ],
+      "examples": [
+        [
+          "localization",
+          "teddy bear",
+          0.811,
+          "teddy bear",
+          0.281
+        ],
+        [
+          "duplicate",
+          "teddy bear",
+          0.643,
+          "teddy bear",
+          0.757
+        ],
+        [
+          "duplicate",
+          "teddy bear",
+          0.598,
+          "teddy bear",
+          0.849
+        ],
+        [
+          "duplicate",
+          "teddy bear",
+          0.327,
+          "teddy bear",
+          0.759
+        ],
+        [
+          "localization",
+          "couch",
+          0.317,
+          "teddy bear",
+          0.22
+        ],
+        [
+          "duplicate",
+          "teddy bear",
+          0.301,
+          "teddy bear",
+          0.718
+        ]
+      ]
+    },
+    "441247_DETR": {
+      "counts": {
+        "tp": 17,
+        "class": 6,
+        "background": 22,
+        "localization": 9,
+        "duplicate": 1,
+        "miss": 7,
+        "gt": 24
+      },
+      "miss": [
+        "orange",
+        "orange",
+        "vase",
+        "vase",
+        "dining table",
+        "oven",
+        "banana"
+      ],
+      "examples": [
+        [
+          "class",
+          "dining table",
+          0.902,
+          "chair",
+          0.665
+        ],
+        [
+          "background",
+          "remote",
+          0.894,
+          "dining table",
+          0.057
+        ],
+        [
+          "class",
+          "handbag",
+          0.883,
+          "backpack",
+          0.902
+        ],
+        [
+          "background",
+          "book",
+          0.853,
+          "couch",
+          0.012
+        ],
+        [
+          "background",
+          "vase",
+          0.851,
+          "chair",
+          0.0
+        ],
+        [
+          "background",
+          "handbag",
+          0.84,
+          "chair",
+          0.098
+        ],
+        [
+          "background",
+          "book",
+          0.813,
+          "dining table",
+          0.027
+        ],
+        [
+          "localization",
+          "refrigerator",
+          0.805,
+          "person",
+          0.443
+        ],
+        [
+          "background",
+          "book",
+          0.764,
+          "chair",
+          0.0
+        ],
+        [
+          "background",
+          "book",
+          0.754,
+          "chair",
+          0.012
+        ],
+        [
+          "background",
+          "bottle",
+          0.753,
+          "dining table",
+          0.011
+        ],
+        [
+          "background",
+          "book",
+          0.715,
+          "couch",
+          0.001
+        ],
+        [
+          "background",
+          "vase",
+          0.608,
+          "chair",
+          0.0
+        ],
+        [
+          "background",
+          "book",
+          0.598,
+          "couch",
+          0.008
+        ],
+        [
+          "background",
+          "bottle",
+          0.538,
+          "chair",
+          0.006
+        ],
+        [
+          "class",
+          "bottle",
+          0.536,
+          "vase",
+          0.694
+        ],
+        [
+          "localization",
+          "refrigerator",
+          0.523,
+          "refrigerator",
+          0.166
+        ],
+        [
+          "localization",
+          "bottle",
+          0.518,
+          "vase",
+          0.12
+        ],
+        [
+          "duplicate",
+          "bottle",
+          0.507,
+          "bottle",
+          0.538
+        ],
+        [
+          "background",
+          "bottle",
+          0.502,
+          "chair",
+          0.053
+        ],
+        [
+          "background",
+          "vase",
+          0.499,
+          "chair",
+          0.0
+        ],
+        [
+          "localization",
+          "banana",
+          0.457,
+          "banana",
+          0.447
+        ],
+        [
+          "background",
+          "book",
+          0.453,
+          "couch",
+          0.006
+        ],
+        [
+          "background",
+          "bottle",
+          0.444,
+          "chair",
+          0.0
+        ],
+        [
+          "class",
+          "bottle",
+          0.437,
+          "vase",
+          0.679
+        ],
+        [
+          "background",
+          "chair",
+          0.427,
+          "person",
+          0.017
+        ],
+        [
+          "background",
+          "book",
+          0.427,
+          "chair",
+          0.008
+        ],
+        [
+          "background",
+          "bottle",
+          0.419,
+          "chair",
+          0.0
+        ],
+        [
+          "background",
+          "bottle",
+          0.403,
+          "person",
+          0.022
+        ],
+        [
+          "localization",
+          "bowl",
+          0.4,
+          "vase",
+          0.479
+        ],
+        [
+          "background",
+          "bottle",
+          0.399,
+          "dining table",
+          0.003
+        ],
+        [
+          "class",
+          "bottle",
+          0.377,
+          "vase",
+          0.652
+        ],
+        [
+          "localization",
+          "orange",
+          0.366,
+          "orange",
+          0.321
+        ],
+        [
+          "localization",
+          "bowl",
+          0.34,
+          "oven",
+          0.133
+        ],
+        [
+          "localization",
+          "oven",
+          0.334,
+          "oven",
+          0.387
+        ],
+        [
+          "background",
+          "vase",
+          0.334,
+          "chair",
+          0.0
+        ],
+        [
+          "class",
+          "bottle",
+          0.333,
+          "vase",
+          0.544
+        ],
+        [
+          "localization",
+          "orange",
+          0.333,
+          "orange",
+          0.26
+        ]
+      ]
+    }
+  },
+  "full_labels": {
+    "train": {
+      "total": 2000,
+      "full": 208,
+      "counts": {
+        "0": 7368,
+        "2": 25171,
+        "1": 1461
+      }
+    },
+    "val": {
+      "total": 474,
+      "full": 63,
+      "counts": {
+        "0": 1664,
+        "1": 356,
+        "2": 6038
+      }
+    },
+    "Coord": {
+      "all": {
+        "all0.05": 0.20300281047821045,
+        "all0.1": 0.4585548937320709,
+        "head0.05": 0.38235294818878174,
+        "head0.1": 0.7302996516227722,
+        "wrist0.05": 0.06976744532585144,
+        "wrist0.1": 0.23488372564315796,
+        "ankle0.05": 0.1350293606519699,
+        "ankle0.1": 0.3483366072177887
+      },
+      "full": {
+        "all0.05": 0.33800187706947327,
+        "all0.1": 0.6461251378059387,
+        "head0.05": 0.5873016119003296,
+        "head0.1": 0.8920634984970093,
+        "wrist0.05": 0.1190476194024086,
+        "wrist0.1": 0.3650793731212616,
+        "ankle0.05": 0.1825396865606308,
+        "ankle0.1": 0.4444444477558136
+      },
+      "partial": {
+        "all0.05": 0.17584069073200226,
+        "all0.1": 0.4208153188228607,
+        "head0.05": 0.3389374613761902,
+        "head0.1": 0.6960322856903076,
+        "wrist0.05": 0.06130790337920189,
+        "wrist0.1": 0.21253405511379242,
+        "ankle0.05": 0.11948052048683167,
+        "ankle0.1": 0.3168831169605255
+      }
+    },
+    "Heat": {
+      "all": {
+        "all0.05": 0.3798874020576477,
+        "all0.1": 0.4909290075302124,
+        "head0.05": 0.7658157348632812,
+        "head0.1": 0.8340732455253601,
+        "wrist0.05": 0.23488372564315796,
+        "wrist0.1": 0.3476744294166565,
+        "ankle0.05": 0.2661448121070862,
+        "ankle0.1": 0.3835616409778595
+      },
+      "full": {
+        "all0.05": 0.4733893573284149,
+        "all0.1": 0.5742297172546387,
+        "head0.05": 0.8888888955116272,
+        "head0.1": 0.9238095283508301,
+        "wrist0.05": 0.30158731341362,
+        "wrist0.1": 0.3968254029750824,
+        "ankle0.05": 0.2539682686328888,
+        "ankle0.1": 0.380952388048172
+      },
+      "partial": {
+        "all0.05": 0.3610745966434479,
+        "all0.1": 0.47416868805885315,
+        "head0.05": 0.7397444248199463,
+        "head0.1": 0.8150638937950134,
+        "wrist0.05": 0.2234332412481308,
+        "wrist0.1": 0.3392370641231537,
+        "ankle0.05": 0.27012985944747925,
+        "ankle0.1": 0.3844155967235565
+      }
+    },
+    "HeatFlip": {
+      "all": {
+        "all0.05": 0.4476071298122406,
+        "all0.1": 0.5624022483825684,
+        "head0.05": 0.8246392607688904,
+        "head0.1": 0.887347400188446,
+        "wrist0.05": 0.31976744532585144,
+        "wrist0.1": 0.4255813956260681,
+        "ankle0.05": 0.322896271944046,
+        "ankle0.1": 0.44227007031440735
+      },
+      "full": {
+        "all0.05": 0.5452848076820374,
+        "all0.1": 0.6349206566810608,
+        "head0.05": 0.958730161190033,
+        "head0.1": 0.9714285731315613,
+        "wrist0.05": 0.4047619104385376,
+        "wrist0.1": 0.5158730149269104,
+        "ankle0.05": 0.30158731341362,
+        "ankle0.1": 0.420634925365448
+      },
+      "partial": {
+        "all0.05": 0.42795416712760925,
+        "all0.1": 0.5478113889694214,
+        "head0.05": 0.7962340116500854,
+        "head0.1": 0.8695359826087952,
+        "wrist0.05": 0.30517712235450745,
+        "wrist0.1": 0.41008174419403076,
+        "ankle0.05": 0.3298701345920563,
+        "ankle0.1": 0.44935065507888794
+      }
+    },
+    "U1": {
+      "all": {
+        "mIoU": 0.7487067580223083,
+        "Dice": 0.7382984161376953,
+        "BF1": 0.5209352970123291
+      },
+      "full": {
+        "mIoU": 0.7797272205352783,
+        "Dice": 0.759095311164856,
+        "BF1": 0.5529782772064209
+      },
+      "partial": {
+        "mIoU": 0.7439517378807068,
+        "Dice": 0.7351105213165283,
+        "BF1": 0.516023576259613
+      }
+    },
+    "U2": {
+      "all": {
+        "mIoU": 0.7625243067741394,
+        "Dice": 0.7550942301750183,
+        "BF1": 0.5487164258956909
+      },
+      "full": {
+        "mIoU": 0.7902699708938599,
+        "Dice": 0.7698733806610107,
+        "BF1": 0.5812896490097046
+      },
+      "partial": {
+        "mIoU": 0.7582713961601257,
+        "Dice": 0.7528287172317505,
+        "BF1": 0.543723464012146
+      }
+    },
+    "SegFormer": {
+      "all": {
+        "mIoU": 0.6978387236595154,
+        "Dice": 0.6654961109161377,
+        "BF1": 0.41075751185417175
+      },
+      "full": {
+        "mIoU": 0.7320865392684937,
+        "Dice": 0.6895166039466858,
+        "BF1": 0.44054439663887024
+      },
+      "partial": {
+        "mIoU": 0.6925889849662781,
+        "Dice": 0.6618141531944275,
+        "BF1": 0.4061916470527649
+      }
+    },
+    "paired": {
+      "people": 63,
+      "change_hits": [
+        222,
+        -12
+      ],
+      "ci": [
+        [
+          0.16059757236227826,
+          0.25396825396825395
+        ],
+        [
+          -0.058823529411764705,
+          0.035480859010270774
+        ]
+      ]
+    }
+  }
+}

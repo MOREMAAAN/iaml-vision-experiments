@@ -2,7 +2,16 @@
 
 本仓库提供分类、表征学习、目标检测、人体分割与姿态估计的实验代码。数据、训练权重和临时运行文件保存在仓库外。浮点运算和 GPU 调度可能使不同机器的结果略有差别。
 
-[报告与代码下载](https://github.com/MOREMAAAN/iaml-vision-experiments/releases/tag/v1.1.0) · [训练时长对照表](comparison.csv)
+[报告与代码下载](https://github.com/MOREMAAAN/iaml-vision-experiments/releases/tag/v1.2.0) · [训练时长对照表](comparison.csv)
+
+## 阅读指南
+
+[27 页报告 PDF](https://github.com/MOREMAAAN/iaml-vision-experiments/releases/download/v1.2.0/2450627_MoHanxi_IAML_Report.pdf) · [补充复核记录](validation_records.json)
+
+- 第 5 页区分同一模型受扰动后的降幅与两模型在同一输入上的精度差。表 1.3 对同一图像的四项预测成组重抽样。
+- 第 9、12 页区分预训练方案、温度和训练时长。表 2.4 的增量先按种子配对计算，再四舍五入至两位。
+- 第 16–18 页分别检查重叠漏检、误分类、定位偏差和背景误检，再分析网球场景微调的影响。
+- 第 24 页把同一验证集按关键点标注完整度分组。第 25 页区分独立 35 轮训练和 210 轮训练经过第 35 轮时的状态。
 
 ## 主要结果
 
@@ -12,10 +21,10 @@
 |---|---:|---:|---:|---:|---:|
 | DeiT-Tiny，20% 训练图，从头训练 Top-1 | 12 → 96 | 38.38% | 49.63% | +11.25 | 7 |
 | SimCLR，温度 0.5，每类 10 张线性探测 | 20 → 160 | 41.73% | 49.56% | +7.83 | 12 |
-| SegFormer，边界 F1 | 22 → 132 | 41.15% | 51.21% | +10.06 | 23 |
-| 翻转热图，PCK@0.05 | 35 → 210 | 44.53% | 38.69% | −5.83 | 23 |
+| SegFormer，边界 F1 | 22 → 132 | 41.15% | 51.21% | +10.06 | 25 |
+| 翻转热图，PCK@0.05 | 35 → 210 | 44.53% | 38.69% | −5.83 | 25 |
 
-第三题保留 6 轮网球场景微调。第 16–17 页逐类分析了 AP75 变化，附 5,000 次按图配对重抽样。只有一个标注的汽车类在微调前后跨过 IoU 阈值，单独拉低九类平均 AP75 达 11.11 个百分点。
+第三题保留 6 轮网球场景微调。第 17–18 页逐类分析了 AP75 变化，附 5,000 次按图配对重抽样。只有一个标注的汽车类在微调前后跨过 IoU 阈值，单独拉低九类平均 AP75 达 11.11 个百分点。
 
 ## 在 CPU 上复核统计
 
@@ -53,13 +62,27 @@ python run.py 1234 --prepare
 1. [Imagenette 160](https://github.com/fastai/imagenette) 按类四舍五入抽取训练样本，统一缩放至 224×224。最后一轮模型用于评测。局部遮挡用通道均值填充，4×4 重排使用相同随机序列。模型分别使用 [torchvision ResNet-18](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html) 和 [timm DeiT-Tiny](https://huggingface.co/timm/deit_tiny_patch16_224.fb_in1k)。
 2. [STL-10](https://cs.stanford.edu/~acoates/stl10/) 无标签集无放回抽取 20,000 张，三档标签从各类同一排列取前 10、50、500 张。线性标准化只拟合对应训练集。飞机为正常类，其余为阳性异常类。中心仅由训练集飞机构成。异常分值越高表示越异常。
 3. [COCO 2017](https://cocodataset.org/#download) 的 val 全集用于三模型统一测试，保留各自原生预处理。基准耗时以同一首张图单图推理计，不含磁盘读取和外部处理器，torchvision 内置变换计入。使用 [Faster R-CNN](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.detection.fasterrcnn_mobilenet_v3_large_320_fpn.html)、[SSDLite](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.detection.ssdlite320_mobilenet_v3_large.html) 和 [DETR](https://huggingface.co/facebook/detr-resnet-50)。额外从 train 抽取含网球拍的 200 张，160/40 分开，冻结 Faster R-CNN 主干，保留全部类别标注。场景实验与 COCO 主评测分别报告。预训练可能见过 train 图片，迁移结果仅作域内适配参考。
-4. COCO 中恰好一人、非 crowd、有掩码、标注关键点至少 8 个且面积比例至少 5%。掩码与关节共享图像 ID。分割使用整图，姿态使用向外扩 10% 的真值框，PCK 距离在归一化正方形中计算。边界匹配用 2 像素切比雪夫半径。 [SAM](https://huggingface.co/facebook/sam-vit-base) 点提示从真值掩码距离变换选取，框来自检测器，漏检按空掩码计。点提示是交互上界参考，框计时含检测，三种提示均重新编码。
+4. COCO 中恰好一人、非 crowd、有掩码、标注关键点至少 8 个且面积比例至少 5%。掩码与关节共享图像 ID。分割使用整图，姿态使用向外扩 10% 的真值框，PCK 距离在归一化正方形中计算。边界匹配用 2 像素切比雪夫半径。 [SAM](https://huggingface.co/facebook/sam-vit-base) 点提示从真值掩码距离变换选取，框来自检测器，漏检按空掩码计。点提示反映模拟交互条件，框计时含检测，三种提示均重新编码。
 
 ## 附加分析
 
 执行第一题后运行 `python paired.py`，对 3,925 张验证图像按图配对重抽样 5,000 次，计算准确率差的 95% 区间和双侧精确 McNemar 检验，并从模型正确性组合中选取不同类别图像。执行第二题后运行 `python centers.py`，轮流将十个类别作为正常类，比较相同中心距离评分下的 AUROC 及类内外余弦相似度。执行第四题后运行 `python occlusion.py`，对比 COCO 可见性标记 v=1 与 v=2 的 PCK。汇总图可用 `python plots.py` 生成。
 
 执行第三题后运行 `python tennis_audit.py`，在 CPU 上用原始权重和微调权重复算 40 张留出图的逐类 AP、AP75，保存汽车案例，并对网球拍和人物做 5,000 次按图配对重抽样，种子为 20261231。输出 tennis_audit.json、tennis_car.png、tennis_bootstrap.png 和对应的 npz 文件。每次重抽样共用图像索引，保留一张图内所有目标。
+
+### 补充复核
+
+在主实验和 python paired.py 完成后，执行 python validation.py。程序只使用 CPU，复用本地已下载的检测器、主实验的 6 个分割和姿态模型以及已有分类预测。需要原始 COCO 标注与验证图片，输出如下。
+
+| 文件 | 对应内容 |
+|---|---|
+| robustness.json | 表 1.3，3,925 张图上两模型的净正确数损失及配对差区间 |
+| scene_check.json、case_detail.png | 表 3.5、图 3.3，图 139、776、441247 的逐图匹配和局部示例 |
+| full_labels.json | 表 4.5–4.6，完整与部分标注组的分割和姿态评测，及完整组的配对差区间 |
+
+分类和姿态均用种子 20261231 作 5,000 次按图配对重抽样。姿态评测保留同一人的全部关节。17 点完整指每点 v>0，v=1 表示已标注但不可见。训练样本筛选条件仍为至少 8 个有效点。诊断记录中每条 examples 按错误类型、预测类别、置信度、对应标注类别、IoU 排列。复核没有改动训练和主评测代码。
+
+仓库的 validation_records.json 合并上述三份数值输出，供 review.py 离线核对净损失、检测计数与关节分组。离线复核不重新执行神经网络推理。重跑时机器与库版本可能影响浮点结果。
 
 ## 训练时长对照
 
